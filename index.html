@@ -103,6 +103,8 @@
     color:var(--nova-deep);
   }
   #manifesto p:last-of-type{ margin-bottom:0; }
+  [data-lang]{ transition: opacity .15s ease; }
+  [data-lang].fading{ opacity:0; }
   @keyframes manifesto-reveal{
     from{ opacity:0; transform:translateY(8px); }
     to{ opacity:1; transform:translateY(0); }
@@ -181,22 +183,40 @@
 <script>
   const LABEL = { en: "PT", pt: "EN" };
   const ARIA_LABEL = { en: "PT — switch to Portuguese", pt: "EN — mudar para inglês" };
-  function setLang(lang){
+  function setLang(lang, animate){
     const normalized = lang === "pt" ? "pt" : "en";
-    document.documentElement.lang = normalized;
-    document.querySelector('[data-lang="en"]').hidden = normalized !== "en";
-    document.querySelector('[data-lang="pt"]').hidden = normalized !== "pt";
-    const toggle = document.getElementById("lang-toggle");
-    toggle.textContent = LABEL[normalized];
-    toggle.setAttribute("aria-label", ARIA_LABEL[normalized]);
-    try { localStorage.setItem("novaLang", normalized); } catch (e) {}
+    const en = document.querySelector('[data-lang="en"]');
+    const pt = document.querySelector('[data-lang="pt"]');
+    const showing = normalized === "en" ? en : pt;
+    const hiding = normalized === "en" ? pt : en;
+
+    function apply(){
+      document.documentElement.lang = normalized;
+      hiding.hidden = true;
+      showing.hidden = false;
+      const toggle = document.getElementById("lang-toggle");
+      toggle.textContent = LABEL[normalized];
+      toggle.setAttribute("aria-label", ARIA_LABEL[normalized]);
+      try { localStorage.setItem("novaLang", normalized); } catch (e) {}
+    }
+
+    if (animate && !hiding.hidden){
+      hiding.classList.add("fading");
+      setTimeout(() => {
+        apply();
+        showing.classList.add("fading");
+        requestAnimationFrame(() => showing.classList.remove("fading"));
+      }, 150);
+    } else {
+      apply();
+    }
   }
   document.getElementById("lang-toggle").addEventListener("click", () => {
-    setLang(document.documentElement.lang === "en" ? "pt" : "en");
+    setLang(document.documentElement.lang === "en" ? "pt" : "en", true);
   });
   let storedLang = null;
   try { storedLang = localStorage.getItem("novaLang"); } catch (e) {}
-  setLang(storedLang === "pt" ? "pt" : "en");
+  setLang(storedLang === "pt" ? "pt" : "en", false);
   document.getElementById("footer-year").textContent = String(new Date().getFullYear());
   const manifestoEl = document.getElementById("manifesto");
   const initialLangBlock = document.querySelector('[data-lang]:not([hidden])');
