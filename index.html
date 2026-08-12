@@ -146,7 +146,12 @@
     z-index:1;
   }
   @media (prefers-reduced-motion:reduce){
-    *{ transition:none !important; }
+    *{
+      transition:none !important;
+      animation:none !important;
+    }
+    #manifesto p{ opacity:1 !important; transform:none !important; }
+    #boat-motif{ transform:none !important; }
   }
 </style>
 </head>
