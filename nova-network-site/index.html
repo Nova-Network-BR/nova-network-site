@@ -107,6 +107,17 @@
     z-index:0;
     pointer-events:none;
   }
+  #site-footer{
+    display:flex;
+    gap:.5rem;
+    font-size:.8rem;
+    letter-spacing:.05em;
+    color:var(--nova-mid);
+    z-index:1;
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{ transition:none !important; }
+  }
 </style>
 </head>
 <body>
@@ -134,7 +145,10 @@
       <p>É sobre criar espaços seguros e abertos para que ideias cresçam e comunidades se formem — espaços projetados para durar, independentemente de governos, instituições ou espectros políticos.</p>
     </div>
   </main>
-  <footer id="site-footer"></footer>
+  <footer id="site-footer">
+    <span id="footer-name">NOVA Network</span>
+    <span id="footer-year"></span>
+  </footer>
 <svg id="boat-motif" viewBox="0 0 200 160" aria-hidden="true">
   <path d="M20 100 L100 60 L180 100 L150 130 L50 130 Z" fill="none" stroke="var(--nova-mid)" stroke-width="3"/>
   <path d="M100 60 L100 20 L130 40 Z" fill="var(--nova-sky)" stroke="var(--nova-mid)" stroke-width="2"/>
@@ -152,6 +166,7 @@
     setLang(document.documentElement.lang === "en" ? "pt" : "en");
   });
   setLang(localStorage.getItem("novaLang") || "en");
+  document.getElementById("footer-year").textContent = String(new Date().getFullYear());
 </script>
 </body>
 </html>
