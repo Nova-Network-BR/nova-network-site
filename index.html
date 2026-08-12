@@ -206,6 +206,10 @@
     manifestoEl.classList.remove("reveal");
     manifestoEl.classList.add("revealed");
   }, 750);
+  document.getElementById("lang-toggle").addEventListener("click", () => {
+    manifestoEl.classList.remove("reveal");
+    manifestoEl.classList.add("revealed");
+  }, { once: true });
 </script>
 </body>
 </html>
