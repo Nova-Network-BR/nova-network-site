@@ -48,8 +48,37 @@
 </style>
 </head>
 <body>
-  <header id="site-header"></header>
-  <main id="manifesto"></main>
+  <header id="site-header">
+    <button id="lang-toggle" type="button" aria-label="Switch language"></button>
+  </header>
+  <main id="manifesto">
+    <div data-lang="en">
+      <p>Building an independent, transnational network where ideas and connections outlast institutions and government administrations.</p>
+      <p>At NOVA, my work is about creating space beyond programs, borders, and political cycles, bringing people together through shared values, curiosity, and purpose to turn exchange experiences into lasting collaboration, leadership, and real-world impact.</p>
+      <p>NOVA is not just about launching another network.</p>
+      <p>It's about creating safe, open spaces for ideas to grow and communities to form — spaces designed to endure independently of administrations, institutions, or political spectrums.</p>
+    </div>
+    <div data-lang="pt" hidden>
+      <p>Construindo uma rede independente e transnacional, onde ideias e conexões duram mais que instituições e governos.</p>
+      <p>Na NOVA, meu trabalho é criar um espaço além de programas, fronteiras e ciclos políticos — reunindo pessoas através de valores, curiosidade e propósito compartilhados, para transformar experiências de intercâmbio em colaboração duradoura, liderança e impacto real.</p>
+      <p>A NOVA não é só mais uma rede sendo lançada.</p>
+      <p>É sobre criar espaços seguros e abertos para que ideias cresçam e comunidades se formem — espaços projetados para durar, independentemente de governos, instituições ou espectros políticos.</p>
+    </div>
+  </main>
   <footer id="site-footer"></footer>
+<script>
+  const LABEL = { en: "PT", pt: "EN" };
+  function setLang(lang){
+    document.documentElement.lang = lang;
+    document.querySelector('[data-lang="en"]').hidden = lang !== "en";
+    document.querySelector('[data-lang="pt"]').hidden = lang !== "pt";
+    document.getElementById("lang-toggle").textContent = LABEL[lang];
+    localStorage.setItem("novaLang", lang);
+  }
+  document.getElementById("lang-toggle").addEventListener("click", () => {
+    setLang(document.documentElement.lang === "en" ? "pt" : "en");
+  });
+  setLang(localStorage.getItem("novaLang") || "en");
+</script>
 </body>
 </html>
