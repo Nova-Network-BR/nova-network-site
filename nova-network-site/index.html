@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA Network</title>
+<style>
+  :root{
+    --paper:#f6f1e6;
+    --ink:#1b2635;
+    --nova-deep:#16325c;
+    --nova-mid:#2f6fb0;
+    --nova-sky:#8fc1e8;
+    --rule:rgba(27,38,53,.14);
+    --font-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --font-body:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --paper:#0f1b2b;
+      --ink:#eef2f6;
+      --nova-deep:#9fd0f5;
+      --nova-mid:#6fb3e6;
+      --nova-sky:#3a5f82;
+      --rule:rgba(238,242,246,.14);
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0f1b2b;
+    --ink:#eef2f6;
+    --nova-deep:#9fd0f5;
+    --nova-mid:#6fb3e6;
+    --nova-sky:#3a5f82;
+    --rule:rgba(238,242,246,.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-body);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:clamp(1.5rem, 6vh, 4rem) 6vw;
+    gap:clamp(1.25rem, 6vh, 3rem);
+  }
+  #site-header{
+    display:flex;
+    align-items:center;
+    gap:.75rem;
+    z-index:1;
+  }
+  #logo-mark{ width:44px; height:44px; flex:none; }
+  #logo-word{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:1.5rem;
+    letter-spacing:.04em;
+    color:var(--nova-deep);
+    margin:0;
+  }
+  #lang-toggle{
+    margin-left:1rem;
+    border:1px solid var(--rule);
+    background:transparent;
+    color:var(--nova-mid);
+    font-family:var(--font-body);
+    font-size:.85rem;
+    letter-spacing:.06em;
+    padding:.35rem .8rem;
+    border-radius:999px;
+    cursor:pointer;
+  }
+  #lang-toggle:hover{ background:var(--rule); }
+  #lang-toggle:focus-visible{ outline:2px solid var(--nova-mid); outline-offset:2px; }
+  #manifesto{
+    max-width:640px;
+    text-align:center;
+    font-family:var(--font-display);
+    font-size:clamp(1.15rem,2.4vw,1.6rem);
+    line-height:1.55;
+    z-index:1;
+  }
+  #manifesto p{ margin:0 0 1.3em; }
+  #manifesto p:first-of-type{
+    font-weight:700;
+    color:var(--nova-deep);
+  }
+  #manifesto p:last-of-type{ margin-bottom:0; }
+  #motif-layer{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
+  }
+  #boat-motif{
+    position:absolute;
+    bottom:-8vh;
+    right:-6vw;
+    width:38vw;
+    max-width:420px;
+    opacity:.14;
+    z-index:0;
+    pointer-events:none;
+  }
+  #site-footer{
+    display:flex;
+    gap:.5rem;
+    font-size:.8rem;
+    letter-spacing:.05em;
+    color:var(--nova-mid);
+    z-index:1;
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{ transition:none !important; }
+  }
+</style>
+</head>
+<body>
+  <header id="site-header">
+    <svg id="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <path d="M24 6 C13 6 6 14 6 24 C6 30 10 34 15 34 C20 34 22 30 20 26 C18 22 21 19 25 21 C30 23 30 30 25 34 C19 39 9 37 5 30"
+            stroke="var(--nova-mid)" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M24 42 C35 42 42 34 42 24 C42 18 38 14 33 14 C28 14 26 18 28 22 C30 26 27 29 23 27 C18 25 18 18 23 14 C29 9 39 11 43 18"
+            stroke="var(--nova-sky)" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </svg>
+    <h1 id="logo-word">NOVA</h1>
+    <button id="lang-toggle" type="button" aria-label="PT — switch to Portuguese">PT</button>
+  </header>
+  <main id="manifesto">
+    <div data-lang="en">
+      <p>Building an independent, transnational network where ideas and connections outlast institutions and government administrations.</p>
+      <p>At NOVA, my work is about creating space beyond programs, borders, and political cycles, bringing people together through shared values, curiosity, and purpose to turn exchange experiences into lasting collaboration, leadership, and real-world impact.</p>
+      <p>NOVA is not just about launching another network.</p>
+      <p>It's about creating safe, open spaces for ideas to grow and communities to form — spaces designed to endure independently of administrations, institutions, or political spectrums.</p>
+    </div>
+    <div data-lang="pt" hidden>
+      <p>Construindo uma rede independente e transnacional, onde ideias e conexões duram mais que instituições e governos.</p>
+      <p>Na NOVA, meu trabalho é criar um espaço além de programas, fronteiras e ciclos políticos — reunindo pessoas através de valores, curiosidade e propósito compartilhados, para transformar experiências de intercâmbio em colaboração duradoura, liderança e impacto real.</p>
+      <p>A NOVA não é só mais uma rede sendo lançada.</p>
+      <p>É sobre criar espaços seguros e abertos para que ideias cresçam e comunidades se formem — espaços projetados para durar, independentemente de governos, instituições ou espectros políticos.</p>
+    </div>
+  </main>
+  <footer id="site-footer">
+    <span id="footer-name">NOVA Network</span>
+    <span id="footer-year">2026</span>
+  </footer>
+<div id="motif-layer" aria-hidden="true">
+  <svg id="boat-motif" viewBox="0 0 200 160">
+    <path d="M20 100 L100 60 L180 100 L150 130 L50 130 Z" fill="none" stroke="var(--nova-mid)" stroke-width="3"/>
+    <path d="M100 60 L100 20 L130 40 Z" fill="var(--nova-sky)" stroke="var(--nova-mid)" stroke-width="2"/>
+  </svg>
+</div>
+<script>
+  const LABEL = { en: "PT", pt: "EN" };
+  const ARIA_LABEL = { en: "PT — switch to Portuguese", pt: "EN — mudar para inglês" };
+  function setLang(lang){
+    const normalized = lang === "pt" ? "pt" : "en";
+    document.documentElement.lang = normalized;
+    document.querySelector('[data-lang="en"]').hidden = normalized !== "en";
+    document.querySelector('[data-lang="pt"]').hidden = normalized !== "pt";
+    const toggle = document.getElementById("lang-toggle");
+    toggle.textContent = LABEL[normalized];
+    toggle.setAttribute("aria-label", ARIA_LABEL[normalized]);
+    try { localStorage.setItem("novaLang", normalized); } catch (e) {}
+  }
+  document.getElementById("lang-toggle").addEventListener("click", () => {
+    setLang(document.documentElement.lang === "en" ? "pt" : "en");
+  });
+  let storedLang = null;
+  try { storedLang = localStorage.getItem("novaLang"); } catch (e) {}
+  setLang(storedLang === "pt" ? "pt" : "en");
+  document.getElementById("footer-year").textContent = String(new Date().getFullYear());
+</script>
+</body>
+</html>
