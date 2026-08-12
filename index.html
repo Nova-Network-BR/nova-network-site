@@ -12,8 +12,11 @@
     --nova-mid:#2f6fb0;
     --nova-sky:#8fc1e8;
     --rule:rgba(27,38,53,.14);
+    --space-2xs:0.5rem;
     --space-xs:0.75rem;
     --space-sm:1rem;
+    --space-lg:clamp(1.5rem, 6vh, 4rem);
+    --space-xl:clamp(1.25rem, 6vh, 3rem);
     --font-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
     --font-body:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   }
@@ -46,8 +49,8 @@
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    padding:clamp(1.5rem, 6vh, 4rem) 6vw;
-    gap:clamp(1.25rem, 6vh, 3rem);
+    padding:var(--space-lg) 6vw;
+    gap:var(--space-xl);
   }
   #site-header{
     display:flex;
@@ -81,6 +84,7 @@
   #divider{
     width:48px;
     height:1px;
+    margin:0;
     border:none;
     background:var(--rule);
     flex:none;
@@ -139,7 +143,7 @@
   }
   #site-footer{
     display:flex;
-    gap:.5rem;
+    gap:var(--space-2xs);
     font-size:.8rem;
     letter-spacing:.05em;
     color:var(--nova-mid);
@@ -166,7 +170,7 @@
     <h1 id="logo-word">NOVA</h1>
     <button id="lang-toggle" type="button" aria-label="PT — switch to Portuguese">PT</button>
   </header>
-  <hr id="divider">
+  <hr id="divider" aria-hidden="true">
   <main id="manifesto">
     <div data-lang="en">
       <p>Building an independent, transnational network where ideas and connections outlast institutions and government administrations.</p>
@@ -194,6 +198,7 @@
 <script>
   const LABEL = { en: "PT", pt: "EN" };
   const ARIA_LABEL = { en: "PT — switch to Portuguese", pt: "EN — mudar para inglês" };
+  let pendingSwapTimer = null;
   function setLang(lang, animate){
     const normalized = lang === "pt" ? "pt" : "en";
     const en = document.querySelector('[data-lang="en"]');
@@ -201,25 +206,33 @@
     const showing = normalized === "en" ? en : pt;
     const hiding = normalized === "en" ? pt : en;
 
-    function apply(){
-      document.documentElement.lang = normalized;
-      hiding.hidden = true;
-      showing.hidden = false;
-      const toggle = document.getElementById("lang-toggle");
-      toggle.textContent = LABEL[normalized];
-      toggle.setAttribute("aria-label", ARIA_LABEL[normalized]);
-      try { localStorage.setItem("novaLang", normalized); } catch (e) {}
+    document.documentElement.lang = normalized;
+    const toggle = document.getElementById("lang-toggle");
+    toggle.textContent = LABEL[normalized];
+    toggle.setAttribute("aria-label", ARIA_LABEL[normalized]);
+    try { localStorage.setItem("novaLang", normalized); } catch (e) {}
+
+    if (pendingSwapTimer !== null){
+      clearTimeout(pendingSwapTimer);
+      pendingSwapTimer = null;
     }
 
-    if (animate && !hiding.hidden){
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (animate && !reduceMotion && !hiding.hidden){
       hiding.classList.add("fading");
-      setTimeout(() => {
-        apply();
+      pendingSwapTimer = setTimeout(() => {
+        pendingSwapTimer = null;
+        hiding.classList.remove("fading");
+        hiding.hidden = true;
+        showing.hidden = false;
         showing.classList.add("fading");
         requestAnimationFrame(() => showing.classList.remove("fading"));
       }, 150);
     } else {
-      apply();
+      hiding.classList.remove("fading");
+      showing.classList.remove("fading");
+      hiding.hidden = true;
+      showing.hidden = false;
     }
   }
   document.getElementById("lang-toggle").addEventListener("click", () => {
