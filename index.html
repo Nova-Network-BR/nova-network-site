@@ -121,6 +121,10 @@
     pointer-events:none;
     z-index:0;
   }
+  @keyframes boat-float{
+    0%, 100%{ transform:translateY(0) rotate(0deg); }
+    50%{ transform:translateY(-10px) rotate(-2deg); }
+  }
   #boat-motif{
     position:absolute;
     bottom:-8vh;
@@ -130,6 +134,8 @@
     opacity:.14;
     z-index:0;
     pointer-events:none;
+    animation: boat-float 10s ease-in-out infinite;
+    transform-origin:50% 50%;
   }
   #site-footer{
     display:flex;
@@ -176,8 +182,8 @@
   </footer>
 <div id="motif-layer" aria-hidden="true">
   <svg id="boat-motif" viewBox="0 0 200 160">
-    <path d="M20 100 L100 60 L180 100 L150 130 L50 130 Z" fill="none" stroke="var(--nova-mid)" stroke-width="3"/>
-    <path d="M100 60 L100 20 L130 40 Z" fill="var(--nova-sky)" stroke="var(--nova-mid)" stroke-width="2"/>
+    <path d="M15 105 L70 80 L100 68 L130 80 L185 105 L155 132 L45 132 Z" fill="none" stroke="var(--nova-mid)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M100 68 L100 22 L134 44 Z" fill="var(--nova-sky)" stroke="var(--nova-mid)" stroke-width="2"/>
   </svg>
 </div>
 <script>
