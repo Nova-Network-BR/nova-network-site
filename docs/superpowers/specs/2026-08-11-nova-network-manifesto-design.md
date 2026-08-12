@@ -37,7 +37,9 @@ identidade visual próprias, não ligadas a nenhum governo ou instituição.
 Página única (sem rolagem longa), com:
 
 1. **Cabeçalho** — logo da NOVA (redemoinho azul + wordmark "NOVA") e um alternador de
-   idioma (PT/EN) no canto.
+   idioma (PT/EN) ao lado do wordmark, no mesmo grupo centralizado do cabeçalho (não
+   isolado num canto — decisão de implementação aprovada pelo usuário após ver o
+   resultado no PR: lê melhor como um único bloco coeso).
 2. **Manifesto** — o texto de missão do usuário (ver acima), em quatro blocos/parágrafos
    curtos, traduzido para as duas versões de idioma. Este é o conteúdo central da
    página.
@@ -62,9 +64,12 @@ sobre fundo texturizado de barquinhos de papel de origami em tons de azul).
 - **Motivo gráfico**: o barco de papel (dobra/origami) usado como elemento gráfico sutil
   — pode aparecer como textura de fundo discreta, uma pequena ilustração vetorial, ou
   detalhe decorativo perto do manifesto. Não deve competir com o texto.
-- **Tipografia**: uma serifada com peso para a abertura do manifesto (transmite
-  permanência, ecoa "outlasts institutions"), pareada com uma sans-serif limpa para o
-  corpo do texto e a interface (alternador de idioma, rodapé).
+- **Tipografia**: uma serifada com peso aplicada ao manifesto inteiro (não só à
+  abertura), transmitindo permanência de ponta a ponta do texto — decisão de
+  implementação aprovada pelo usuário após ver o resultado no PR — pareada com uma
+  sans-serif limpa para a interface (alternador de idioma, rodapé). A abertura do
+  manifesto se distingue do restante por peso e cor (tom mais profundo da paleta), não
+  pela troca de família tipográfica.
 
 ## Abordagem técnica
 
