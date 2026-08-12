@@ -12,6 +12,11 @@
     --nova-mid:#2f6fb0;
     --nova-sky:#8fc1e8;
     --rule:rgba(27,38,53,.14);
+    --space-2xs:0.5rem;
+    --space-xs:0.75rem;
+    --space-sm:1rem;
+    --space-lg:clamp(1.5rem, 6vh, 4rem);
+    --space-xl:clamp(1.25rem, 6vh, 3rem);
     --font-display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
     --font-body:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   }
@@ -44,13 +49,13 @@
     flex-direction:column;
     align-items:center;
     justify-content:center;
-    padding:clamp(1.5rem, 6vh, 4rem) 6vw;
-    gap:clamp(1.25rem, 6vh, 3rem);
+    padding:var(--space-lg) 6vw;
+    gap:var(--space-xl);
   }
   #site-header{
     display:flex;
     align-items:center;
-    gap:.75rem;
+    gap:var(--space-xs);
     z-index:1;
   }
   #logo-mark{ width:44px; height:44px; flex:none; }
@@ -63,7 +68,7 @@
     margin:0;
   }
   #lang-toggle{
-    margin-left:1rem;
+    margin-left:var(--space-sm);
     border:1px solid var(--rule);
     background:transparent;
     color:var(--nova-mid);
@@ -76,13 +81,25 @@
   }
   #lang-toggle:hover{ background:var(--rule); }
   #lang-toggle:focus-visible{ outline:2px solid var(--nova-mid); outline-offset:2px; }
+  #divider{
+    width:48px;
+    height:1px;
+    margin:0;
+    border:none;
+    background:var(--rule);
+    flex:none;
+    z-index:1;
+  }
   #manifesto{
     max-width:640px;
     text-align:center;
     font-family:var(--font-display);
-    font-size:clamp(1.15rem,2.4vw,1.6rem);
+    font-size:clamp(1.05rem,2vw,1.45rem);
     line-height:1.55;
     z-index:1;
+  }
+  #manifesto p:first-of-type{
+    font-size:clamp(1.4rem,3.2vw,2rem);
   }
   #manifesto p{ margin:0 0 1.3em; }
   #manifesto p:first-of-type{
@@ -90,12 +107,27 @@
     color:var(--nova-deep);
   }
   #manifesto p:last-of-type{ margin-bottom:0; }
+  [data-lang]{ transition: opacity .15s ease; }
+  [data-lang].fading{ opacity:0; }
+  @keyframes manifesto-reveal{
+    from{ opacity:0; transform:translateY(8px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  #manifesto.reveal .initial-lang p{ animation: manifesto-reveal .5s ease-out both; }
+  #manifesto.reveal .initial-lang p:nth-child(2){ animation-delay:.08s; }
+  #manifesto.reveal .initial-lang p:nth-child(3){ animation-delay:.16s; }
+  #manifesto.reveal .initial-lang p:nth-child(4){ animation-delay:.24s; }
+  #manifesto.revealed .initial-lang p{ animation:none; opacity:1; transform:none; }
   #motif-layer{
     position:fixed;
     inset:0;
     overflow:hidden;
     pointer-events:none;
     z-index:0;
+  }
+  @keyframes boat-float{
+    0%, 100%{ transform:translateY(0) rotate(0deg); }
+    50%{ transform:translateY(-10px) rotate(-2deg); }
   }
   #boat-motif{
     position:absolute;
@@ -106,17 +138,24 @@
     opacity:.14;
     z-index:0;
     pointer-events:none;
+    animation: boat-float 10s ease-in-out infinite;
+    transform-origin:50% 50%;
   }
   #site-footer{
     display:flex;
-    gap:.5rem;
+    gap:var(--space-2xs);
     font-size:.8rem;
     letter-spacing:.05em;
     color:var(--nova-mid);
     z-index:1;
   }
   @media (prefers-reduced-motion:reduce){
-    *{ transition:none !important; }
+    *{
+      transition:none !important;
+      animation:none !important;
+    }
+    #manifesto p{ opacity:1 !important; transform:none !important; }
+    #boat-motif{ transform:none !important; }
   }
 </style>
 </head>
@@ -131,6 +170,7 @@
     <h1 id="logo-word">NOVA</h1>
     <button id="lang-toggle" type="button" aria-label="PT — switch to Portuguese">PT</button>
   </header>
+  <hr id="divider" aria-hidden="true">
   <main id="manifesto">
     <div data-lang="en">
       <p>Building an independent, transnational network where ideas and connections outlast institutions and government administrations.</p>
@@ -151,30 +191,69 @@
   </footer>
 <div id="motif-layer" aria-hidden="true">
   <svg id="boat-motif" viewBox="0 0 200 160">
-    <path d="M20 100 L100 60 L180 100 L150 130 L50 130 Z" fill="none" stroke="var(--nova-mid)" stroke-width="3"/>
-    <path d="M100 60 L100 20 L130 40 Z" fill="var(--nova-sky)" stroke="var(--nova-mid)" stroke-width="2"/>
+    <path d="M15 105 L70 80 L100 68 L130 80 L185 105 L155 132 L45 132 Z" fill="none" stroke="var(--nova-mid)" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M100 68 L100 22 L134 44 Z" fill="var(--nova-sky)" stroke="var(--nova-mid)" stroke-width="2"/>
   </svg>
 </div>
 <script>
   const LABEL = { en: "PT", pt: "EN" };
   const ARIA_LABEL = { en: "PT — switch to Portuguese", pt: "EN — mudar para inglês" };
-  function setLang(lang){
+  let pendingSwapTimer = null;
+  function setLang(lang, animate){
     const normalized = lang === "pt" ? "pt" : "en";
+    const en = document.querySelector('[data-lang="en"]');
+    const pt = document.querySelector('[data-lang="pt"]');
+    const showing = normalized === "en" ? en : pt;
+    const hiding = normalized === "en" ? pt : en;
+
     document.documentElement.lang = normalized;
-    document.querySelector('[data-lang="en"]').hidden = normalized !== "en";
-    document.querySelector('[data-lang="pt"]').hidden = normalized !== "pt";
     const toggle = document.getElementById("lang-toggle");
     toggle.textContent = LABEL[normalized];
     toggle.setAttribute("aria-label", ARIA_LABEL[normalized]);
     try { localStorage.setItem("novaLang", normalized); } catch (e) {}
+
+    if (pendingSwapTimer !== null){
+      clearTimeout(pendingSwapTimer);
+      pendingSwapTimer = null;
+    }
+
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (animate && !reduceMotion && !hiding.hidden){
+      hiding.classList.add("fading");
+      pendingSwapTimer = setTimeout(() => {
+        pendingSwapTimer = null;
+        hiding.classList.remove("fading");
+        hiding.hidden = true;
+        showing.hidden = false;
+        showing.classList.add("fading");
+        requestAnimationFrame(() => showing.classList.remove("fading"));
+      }, 150);
+    } else {
+      hiding.classList.remove("fading");
+      showing.classList.remove("fading");
+      hiding.hidden = true;
+      showing.hidden = false;
+    }
   }
   document.getElementById("lang-toggle").addEventListener("click", () => {
-    setLang(document.documentElement.lang === "en" ? "pt" : "en");
+    setLang(document.documentElement.lang === "en" ? "pt" : "en", true);
   });
   let storedLang = null;
   try { storedLang = localStorage.getItem("novaLang"); } catch (e) {}
-  setLang(storedLang === "pt" ? "pt" : "en");
+  setLang(storedLang === "pt" ? "pt" : "en", false);
   document.getElementById("footer-year").textContent = String(new Date().getFullYear());
+  const manifestoEl = document.getElementById("manifesto");
+  const initialLangBlock = document.querySelector('[data-lang]:not([hidden])');
+  if (initialLangBlock) initialLangBlock.classList.add("initial-lang");
+  manifestoEl.classList.add("reveal");
+  setTimeout(() => {
+    manifestoEl.classList.remove("reveal");
+    manifestoEl.classList.add("revealed");
+  }, 750);
+  document.getElementById("lang-toggle").addEventListener("click", () => {
+    manifestoEl.classList.remove("reveal");
+    manifestoEl.classList.add("revealed");
+  }, { once: true });
 </script>
 </body>
 </html>
