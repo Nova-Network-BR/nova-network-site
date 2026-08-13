@@ -199,6 +199,7 @@
   const LABEL = { en: "PT", pt: "EN" };
   const ARIA_LABEL = { en: "PT — switch to Portuguese", pt: "EN — mudar para inglês" };
   let pendingSwapTimer = null;
+  let pendingSwapFrame = null;
   function setLang(lang, animate){
     const normalized = lang === "pt" ? "pt" : "en";
     const en = document.querySelector('[data-lang="en"]');
@@ -216,6 +217,10 @@
       clearTimeout(pendingSwapTimer);
       pendingSwapTimer = null;
     }
+    if (pendingSwapFrame !== null){
+      cancelAnimationFrame(pendingSwapFrame);
+      pendingSwapFrame = null;
+    }
 
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (animate && !reduceMotion && !hiding.hidden){
@@ -226,7 +231,10 @@
         hiding.hidden = true;
         showing.hidden = false;
         showing.classList.add("fading");
-        requestAnimationFrame(() => showing.classList.remove("fading"));
+        pendingSwapFrame = requestAnimationFrame(() => {
+          pendingSwapFrame = null;
+          showing.classList.remove("fading");
+        });
       }, 150);
     } else {
       hiding.classList.remove("fading");
